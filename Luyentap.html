@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chủ Đề Từ Vựng - Học Cùng Tôi</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="luyentap.css" />
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-book-open"></i></span>
+        <span>Học Cùng Tôi</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Trang Chủ</a>
+        <a href="topics.html" class="active">Chủ Đề</a>
+        <a href="#">Học từ vựng</a>
+        <a href="#">Luyện tập</a>
+        <a href="#">Tài khoản</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="streak-pill">
+          <i class="fa-solid fa-fire"></i> 21 ngày
+        </div>
+        <div class="avatar-circle">HN</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="topics-page">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Trang chủ</a>
+        <span>/</span>
+        <span class="current">Chủ đề</span>
+      </nav>
+
+      <!-- Tiêu đề trang -->
+      <div class="page-header">
+        <h1>Chủ Đề Từ Vựng</h1>
+      </div>
+
+      <!-- Thanh tìm kiếm & Bộ lọc -->
+      <div class="filter-bar">
+        <div class="filter-left">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="topicSearchInput" placeholder="Tìm kiếm chủ đề, ví dụ: Du lịch" />
+          </div>
+
+          <div class="filter-tabs" id="levelFilterTabs">
+            <button type="button" class="filter-btn active" data-level="all">Tất cả</button>
+            <button type="button" class="filter-btn" data-level="Cơ bản">Cơ bản</button>
+            <button type="button" class="filter-btn" data-level="Trung cấp">Trung cấp</button>
+            <button type="button" class="filter-btn" data-level="Nâng cao">Nâng cao</button>
+          </div>
+        </div>
+
+        <span class="topic-count" id="topicCountText">Hiển thị 5 chủ đề</span>
+      </div>
+
+      <p class="page-subtitle">Chọn chủ đề bạn quan tâm và bắt đầu học với flashcard song ngữ 
+                                      Anh – Việt.</p>
+
+      <!-- Lưới 5 chủ đề (4 cột trên desktop) -->
+      <div class="topics-grid-4" id="topicsGrid">
+        <!-- 1. Giao tiếp -->
+        <div class="topic-card" data-level="Cơ bản" data-name="giao tiếp communication">
+          <div class="topic-banner banner-purple">
+            <span class="level-badge">Cơ bản</span>
+            <i class="fa-regular fa-message topic-icon"></i>
+          </div>
+          <div class="topic-body">
+            <h3>Giao tiếp</h3>
+            <p class="topic-meta">120 từ vựng Communication</p>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 65%;"></div>
+            </div>
+            <a href="#" class="btn btn-card">Bắt đầu học</a>
+          </div>
+        </div>
+
+        <!-- 2. Công nghệ thông tin -->
+        <div class="topic-card" data-level="Nâng cao" data-name="công nghệ thông tin it">
+          <div class="topic-banner banner-indigo">
+            <span class="level-badge">Nâng cao</span>
+            <i class="fa-solid fa-display topic-icon"></i>
+          </div>
+          <div class="topic-body">
+            <h3>Công nghệ thông tin</h3>
+            <p class="topic-meta">150 từ vựng IT</p>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 45%;"></div>
+            </div>
+            <a href="#" class="btn btn-card">Bắt đầu học</a>
+          </div>
+        </div>
+
+        <!-- 3. Du lịch -->
+        <div class="topic-card" data-level="Trung cấp" data-name="du lịch travel">
+          <div class="topic-banner banner-sky">
+            <span class="level-badge">Trung cấp</span>
+            <i class="fa-solid fa-plane topic-icon"></i>
+          </div>
+          <div class="topic-body">
+            <h3>Du lịch</h3>
+            <p class="topic-meta">110 từ vựng Travel</p>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 30%;"></div>
+            </div>
+            <a href="#" class="btn btn-card">Bắt đầu học</a>
+          </div>
+        </div>
+
+        <!-- 4. Đồ ăn -->
+        <div class="topic-card" data-level="Cơ bản" data-name="đồ ăn food">
+          <div class="topic-banner banner-lavender">
+            <span class="level-badge">Cơ bản</span>
+            <i class="fa-solid fa-utensils topic-icon"></i>
+          </div>
+          <div class="topic-body">
+            <h3>Đồ ăn</h3>
+            <p class="topic-meta">90 từ vựng Food</p>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 50%;"></div>
+            </div>
+            <a href="#" class="btn btn-card">Bắt đầu học</a>
+          </div>
+        </div>
+
+        <!-- 5. Công việc -->
+        <div class="topic-card" data-level="Trung cấp" data-name="công việc work">
+          <div class="topic-banner banner-cyan">
+            <span class="level-badge">Trung cấp</span>
+            <i class="fa-solid fa-briefcase topic-icon"></i>
+          </div>
+          <div class="topic-body">
+            <h3>Công việc</h3>
+            <p class="topic-meta">130 từ vựng Work</p>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 40%;"></div>
+            </div>
+            <a href="#" class="btn btn-card">Bắt đầu học</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="logo footer-logo">
+          <span class="logo-icon"><i class="fa-solid fa-book-open"></i></span>
+          <span>Học Cùng Tôi</span>
+        </a>
+        <p>Học 10 từ vựng mỗi ngày – chinh phục tiếng Anh bằng flashcard, phiên âm IPA và 
+            bài luyện tập ngắn.</p>
+      </div>
+
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <h4>Khám phá</h4>
+          <ul>
+            <li><a href="topics.html">Chủ đề từ vựng</a></li>
+            <li><a href="#">Học từ vựng</a></li>
+            <li><a href="#">Luyện tập</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Tài khoản</h4>
+          <ul>
+            <li><a href="#">Hồ sơ cá nhân</a></li>
+            <li><a href="#">Thống kê học tập</a></li>
+            <li><a href="#">Từ vựng yêu thích</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Script lọc & tìm kiếm chủ đề -->
+  <script>
+    const searchInput = document.getElementById('topicSearchInput');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const topicCards = document.querySelectorAll('#topicsGrid .topic-card');
+    const countText = document.getElementById('topicCountText');
+
+    let currentLevel = 'all';
+
+    function filterTopics() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      topicCards.forEach(card => {
+        const cardLevel = card.dataset.level;
+        const cardName = card.dataset.name;
+
+        const matchLevel = currentLevel === 'all' || cardLevel === currentLevel;
+        const matchSearch = cardName.includes(keyword);
+
+        if (matchLevel && matchSearch) {
+          card.style.display = 'block';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      countText.textContent = `Hiển thị ${visibleCount} chủ đề`;
+    }
+
+    searchInput.addEventListener('input', filterTopics);
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentLevel = btn.dataset.level;
+        filterTopics();
+      });
+    });
+  </script>
+</body>
+</html>

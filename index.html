@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học Cùng Tôi - Học 10 từ vựng mỗi ngày</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="TrangChu.css" />
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-book-open"></i></span>
+        <span>Học Cùng Tôi</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="active">Trang Chủ</a>
+        <a href="LuyenTap.html">Chủ Đề</a>
+        <a href="#">Học từ vựng</a>
+        <a href="#">Luyện tập</a>
+        <a href="#">Tài khoản</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="streak-pill">
+          <i class="fa-solid fa-fire"></i> 21 ngày
+        </div>
+        <div class="avatar-circle">HV</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="hero">
+    <div class="container hero-container">
+      <!-- Cột trái -->
+      <div class="hero-content">
+        <span class="hero-badge">Học từ vựng tiếng Anh dành cho sinh viên</span>
+        <h1>Học 10 từ vựng mỗi ngày – Chinh phục tiếng Anh</h1>
+        <p class="hero-desc">
+          VocabUp giúp bạn nhớ từ lâu hơn với flashcard, phiên âm IPA, ví dụ song ngữ Anh – Việt và bài luyện tập ngắn mỗi ngày.
+        </p>
+        <div class="hero-buttons">
+          <a href="LuyenTap.html" class="btn btn-primary">Bắt đầu học</a>
+          <a href="LuyenTap.html" class="btn btn-outline-light">Khám phá chủ đề</a>
+        </div>
+        <p class="hero-meta">7 chủ đề ; 780 từ vựng; Flashcard và bài luyện tập</p>
+      </div>
+
+      <!-- Cột phải: Thẻ Flashcard mẫu -->
+      <div class="hero-card-wrapper">
+        <div class="flashcard-preview" id="heroFlashcard" title="Nhấn để lật thẻ">
+          <div class="fc-header">
+            <span>Giao tiếp Động từ</span>
+            <span>4 / 10</span>
+          </div>
+
+          <div class="fc-body">
+            <h2 class="fc-word">clarify</h2>
+            <p class="fc-ipa">/ˈklær.ə.faɪ/</p>
+            <button type="button" class="fc-meaning-btn" id="toggleMeaningBtn">Làm rõ</button>
+          </div>
+
+          <div class="fc-footer">
+            <p class="fc-en">Could you clarify what you mean?</p>
+            <p class="fc-vi">Bạn có thể làm rõ ý của mình không?</p>
+          </div>
+        </div>
+
+        <div class="floating-streak">
+          <i class="fa-solid fa-fire"></i> 21 ngày Học liên tiếp
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-content">
+
+    <!-- 1. Tiến độ của bạn -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Tiến độ của bạn</h2>
+          </div>
+          <a href="#" class="link-more">Xem thống kê chi tiết </a>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="fa-solid fa-book"></i></div>
+            <div>
+              <div class="stat-value">1.248</div>
+              <div class="stat-label">Số từ đã học</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon orange"><i class="fa-solid fa-fire"></i></div>
+            <div>
+              <div class="stat-value">21 ngày</div>
+              <div class="stat-label">Chuỗi ngày học liên tiếp</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+            <div>
+              <div class="stat-value">876</div>
+              <div class="stat-label">Từ đã ghi nhớ</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="fa-solid fa-bullseye"></i></div>
+            <div>
+              <div class="stat-value">6 / 10</div>
+              <div class="stat-label">Mục tiêu hôm nay</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Chủ đề nổi bật -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Chủ đề nổi bật</h2>
+            <p class="section-subtitle">Chọn một chủ đề và học 10 từ mới ngày hôm nay.</p>
+          </div>
+          <a href="Luyentap.html" class="link-more">Xem tất cả chủ đề </a>
+        </div>
+
+        <div class="topics-grid">
+          <!-- Card 1: Giao tiếp -->
+          <div class="topic-card">
+            <div class="topic-banner banner-purple">
+              <span class="level-badge">Cơ bản</span>
+              <i class="fa-regular fa-message topic-icon"></i>
+            </div>
+            <div class="topic-body">
+              <h3>Giao tiếp</h3>
+              <p class="topic-meta">120 từ vựng Communication</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 65%;"></div>
+              </div>
+              <a href="Luyentap.html" class="btn btn-card">Bắt đầu học</a>
+            </div>
+          </div>
+
+          <!-- Card 2: Công nghệ thông tin -->
+          <div class="topic-card">
+            <div class="topic-banner banner-indigo">
+              <span class="level-badge">Nâng cao</span>
+              <i class="fa-solid fa-display topic-icon"></i>
+            </div>
+            <div class="topic-body">
+              <h3>Công nghệ thông tin</h3>
+              <p class="topic-meta">150 từ vựng IT</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 45%;"></div>
+              </div>
+              <a href="LuyenTap.html" class="btn btn-card">Bắt đầu học</a>
+            </div>
+          </div>
+
+          <!-- Card 3: Du lịch -->
+          <div class="topic-card">
+            <div class="topic-banner banner-sky">
+              <span class="level-badge">Trung cấp</span>
+              <i class="fa-solid fa-plane topic-icon"></i>
+            </div>
+            <div class="topic-body">
+              <h3>Du lịch</h3>
+              <p class="topic-meta">110 từ vựng Travel</p>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 30%;"></div>
+              </div>
+              <a href="LuyenTap.html" class="btn btn-card">Bắt đầu học</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Tính năng của Học Cùng Tôi -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header-center">
+          <h2>Tính năng của Học Cùng Tôi</h2>
+          <p class="section-subtitle">Mọi thứ bạn cần để học từ vựng đều đặn và nhớ lâu.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon yellow"><i class="fa-regular fa-clone"></i></div>
+            <h3>Flashcard thông minh</h3>
+            <p>Lật thẻ để xem nghĩa tiếng Việt, ví dụ song ngữ và đánh dấu từ yêu thích.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon blue"><i class="fa-solid fa-volume-high"></i></div>
+            <h3>Phiên âm và phát âm</h3>
+            <p>Mỗi từ có phiên âm IPA và nút nghe để luyện phát âm chuẩn.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon green"><i class="fa-solid fa-pen-to-square"></i></div>
+            <h3>Luyện tập đa dạng</h3>
+            <p>Trắc nghiệm, điền từ còn thiếu và nối từ với nghĩa, có đồng hồ tính giờ.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon pink"><i class="fa-solid fa-chart-column"></i></div>
+            <h3>Theo dõi tiến độ</h3>
+            <p>Biểu đồ theo tuần, lịch sử học và danh sách từ cần ôn tập.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="logo footer-logo">
+          <span class="logo-icon"><i class="fa-solid fa-book-open"></i></span>
+          <span>Học Cùng Tôi</span>
+        </a>
+        <p>Học 10 từ vựng mỗi ngày – chinh phục tiếng Anh bằng flashcard, phiên âm IPA và bài luyện tập ngắn.</p>
+      </div>
+
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <h4>Khám phá</h4>
+          <ul>
+            <li><a href="LuyenTap.html">Chủ đề từ vựng</a></li>
+            <li><a href="#">Học từ vựng</a></li>
+            <li><a href="#">Luyện tập</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Tài khoản</h4>
+          <ul>
+            <li><a href="#">Hồ sơ cá nhân</a></li>
+            <li><a href="#">Thống kê học tập</a></li>
+            <li><a href="#">Từ vựng yêu thích</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script nhỏ để ẩn/hiện nghĩa trên Flashcard Hero -->
+  <script>
+    const toggleBtn = document.getElementById('toggleMeaningBtn');
+    let shown = true;
+    toggleBtn.addEventListener('click', () => {
+      shown = !shown;
+      toggleBtn.textContent = shown ? 'Làm rõ' : 'Hiện nghĩa';
+    });
+  </script>
+</body>
+</html>
