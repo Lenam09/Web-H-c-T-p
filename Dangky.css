@@ -1,0 +1,44 @@
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.flashcard-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.flashcard-back {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  transform: rotate(3.5deg) translate(10px, 8px);
+  transition: transform 0.3s ease;
+}
+
+.flashcard-front {
+  position: relative;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 24px 26px;
+  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.35);
+  transform: rotate(-2deg);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.flashcard-wrapper:hover .flashcard-front {
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow: 0 24px 40px -12px rgba(0, 0, 0, 0.42);
+}
+
+.flashcard-wrapper:hover .flashcard-back {
+  transform: rotate(2deg) translate(6px, 5px);
+}
+
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
