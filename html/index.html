@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trang Chủ - Học Cùng Tôi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <!-- 1. NAVBAR -->
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a href="index.html" class="brand">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+        </div>
+        <span>Học Cùng Tôi</span>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html" class="active">Trang Chủ</a>
+        <a href="#topics">Chủ Đề</a>
+        <a href="#heroCard">Học từ vựng</a>
+        <a href="#features">Luyện tập</a>
+        <a href="#progress">Tài khoản</a>
+      </nav>
+
+      <div class="user-box">
+        <div class="streak">🔥 <span id="navStreak">1 ngày</span></div>
+        <button id="userMenuBtn" class="avatar" type="button"><span id="userInitials">LN</span></button>
+
+        <div id="userDropdown" class="drop hide">
+          <div class="drop-head">
+            <strong id="userName">Học viên</strong>
+            <small id="userEmail">ban@email.com</small>
+          </div>
+          <button id="resetBtn" type="button">Đặt lại tiến độ về 0</button>
+          <button id="logoutBtn" type="button" class="danger">Đăng xuất tài khoản</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO BANNER -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <span class="pill">Học từ vựng tiếng Anh dành cho sinh viên</span>
+        <h1>Học 10 từ vựng mỗi ngày<br />– Chinh phục tiếng Anh</h1>
+        <p>VocabUp giúp bạn nhớ từ lâu hơn với flashcard, phiên âm IPA, ví dụ song ngữ Anh – Việt và bài tập luyện tập ngắn mỗi ngày.</p>
+        <div class="hero-btns">
+          <button id="startLearnBtn" class="btn-pri" type="button">Bắt đầu học →</button>
+          <a href="#topics" class="btn-sec">Khám phá chủ đề</a>
+        </div>
+      </div>
+
+      <div class="hero-card-wrap" id="heroCard">
+        <div class="flashcard">
+          <div class="fc-top">
+            <span id="heroWordType">Giao tiếp · Động từ</span>
+            <span id="heroCardCounter">1 / 6</span>
+          </div>
+
+          <div class="fc-main">
+            <div>
+              <h2 id="heroWord">clarify</h2>
+              <p id="heroPhonetic" class="ipa">/ˈklær.ə.faɪ/</p>
+            </div>
+            <button id="heroSpeakBtn" class="spk-btn" type="button" title="Nghe phát âm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+              </svg>
+            </button>
+          </div>
+
+          <span id="heroMeaning" class="badge">làm rõ</span>
+
+          <div class="fc-ex">
+            <p id="heroEnEx" class="en">Could you clarify what you mean?</p>
+            <p id="heroViEx" class="vi">Bạn có thể làm rõ ý của mình không?</p>
+          </div>
+
+          <div class="fc-act">
+            <button id="markLearnedBtn" class="btn-ok" type="button">✓ Đã học từ này (+1)</button>
+            <button id="markMemorizedBtn" class="btn-mem" type="button">★ Đã ghi nhớ</button>
+            <button id="nextHeroWordBtn" class="btn-next" type="button">Tiếp →</button>
+          </div>
+        </div>
+
+        <div class="float-badge">🔥 <span id="heroStreak">1 ngày · Học liên tiếp</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="wrap main">
+
+    <!-- 3. TIẾN ĐỘ CỦA BẠN -->
+    <section id="progress">
+      <div class="sec-head">
+        <h2>Tiến độ của bạn</h2>
+        <a href="#progress" class="more">Xem thống kê chi tiết →</a>
+      </div>
+
+      <div class="grid-4">
+        <div class="stat" id="cardTotal">
+          <div class="ico blue">📘</div>
+          <div>
+            <strong id="totalStat">0</strong>
+            <span>Số từ đã học</span>
+          </div>
+        </div>
+
+        <div class="stat">
+          <div class="ico amber">🔥</div>
+          <div>
+            <strong id="streakStat">1 ngày</strong>
+            <span>Chuỗi ngày học liên tiếp</span>
+          </div>
+        </div>
+
+        <div class="stat" id="cardMem">
+          <div class="ico green">✓</div>
+          <div>
+            <strong id="memStat">0</strong>
+            <span>Từ đã ghi nhớ</span>
+          </div>
+        </div>
+
+        <div class="stat" id="cardGoal">
+          <div class="ico indigo">🕒</div>
+          <div class="goal-box">
+            <div class="goal-top">
+              <strong><span id="goalCount">0</span> / 10</strong>
+              <small id="goalPct">0%</small>
+            </div>
+            <span>Mục tiêu hôm nay</span>
+            <div class="bar"><div id="goalBar" class="fill indigo"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CHỦ ĐỀ NỔI BẬT -->
+    <section id="topics">
+      <div class="sec-head">
+        <div>
+          <h2>Chủ đề nổi bật</h2>
+          <p class="sub">Chọn một chủ đề và học 10 từ mới ngay hôm nay</p>
+        </div>
+        <a href="#topics" class="more">Xem tất cả chủ đề →</a>
+      </div>
+
+      <div class="grid-3">
+        <article class="topic">
+          <div class="cover c1">
+            <span class="lvl">Cơ bản</span>
+            <div class="t-ico">💬</div>
+          </div>
+          <div class="t-row">
+            <h3>Giao tiếp</h3>
+            <span id="tText-giaotiep" class="t-cnt">0 / 120 từ</span>
+          </div>
+          <p class="t-sub">120 từ vựng · Communication</p>
+          <div class="bar"><div id="tBar-giaotiep" class="fill blue"></div></div>
+          <button type="button" onclick="selectTopic('giaotiep')" class="btn-topic">Bắt đầu học</button>
+        </article>
+
+        <article class="topic">
+          <div class="cover c2">
+            <span class="lvl">Nâng cao</span>
+            <div class="t-ico">💻</div>
+          </div>
+          <div class="t-row">
+            <h3>Công nghệ thông tin</h3>
+            <span id="tText-cntt" class="t-cnt">0 / 150 từ</span>
+          </div>
+          <p class="t-sub">150 từ vựng · IT</p>
+          <div class="bar"><div id="tBar-cntt" class="fill blue"></div></div>
+          <button type="button" onclick="selectTopic('cntt')" class="btn-topic">Bắt đầu học</button>
+        </article>
+
+        <article class="topic">
+          <div class="cover c3">
+            <span class="lvl">Trung cấp</span>
+            <div class="t-ico">✈️</div>
+          </div>
+          <div class="t-row">
+            <h3>Du lịch</h3>
+            <span id="tText-dulich" class="t-cnt">0 / 110 từ</span>
+          </div>
+          <p class="t-sub">110 từ vựng · Travel</p>
+          <div class="bar"><div id="tBar-dulich" class="fill blue"></div></div>
+          <button type="button" onclick="selectTopic('dulich')" class="btn-topic">Bắt đầu học</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. TÍNH NĂNG -->
+    <section id="features" class="feat-sec">
+      <div class="center">
+        <h2>Tính năng của VocabUp</h2>
+        <p class="sub">Mọi thứ bạn cần để học từ vựng đều đặn và nhớ lâu.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="feat">
+          <div class="ico blue">🗂️</div>
+          <h3>Flashcard thông minh</h3>
+          <p>Lật thẻ để xem nghĩa tiếng Việt, ví dụ song ngữ và đánh dấu từ yêu thích.</p>
+        </div>
+        <div class="feat">
+          <div class="ico sky">🔊</div>
+          <h3>Phiên âm và phát âm</h3>
+          <p>Mỗi từ có phiên âm IPA và nút nghe để luyện phát âm chuẩn.</p>
+        </div>
+        <div class="feat">
+          <div class="ico amber">⚡</div>
+          <h3>Luyện tập đa dạng</h3>
+          <p>Trắc nghiệm, điền từ còn thiếu và nối từ với nghĩa, có bảng từ cần giữ.</p>
+        </div>
+        <div class="feat">
+          <div class="ico green">📊</div>
+          <h3>Theo dõi tiến độ</h3>
+          <p>Biểu đồ theo tuần, lịch sử học và danh sách từ cần ôn tập.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. FOOTER -->
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div class="f-about">
+        <div class="brand white">
+          <div class="logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+          </div>
+          <span>Học Cùng Tôi</span>
+        </div>
+        <p>Học 10 từ vựng mỗi ngày – chinh phục tiếng Anh bằng flashcard, phiên âm IPA và bài luyện tập ngắn.</p>
+      </div>
+
+      <div>
+        <h4>Khám phá</h4>
+        <ul>
+          <li><a href="#topics">Chủ đề từ vựng</a></li>
+          <li><a href="#heroCard">Học từ vựng</a></li>
+          <li><a href="#features">Luyện tập</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Tài khoản</h4>
+        <ul>
+          <li><a href="#progress">Hồ sơ cá nhân</a></li>
+          <li><a href="#progress">Thống kê học tập</a></li>
+          <li><a href="#heroCard">Từ vựng yêu thích</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>

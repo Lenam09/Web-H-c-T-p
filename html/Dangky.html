@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập - Học Cùng Tôi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dangky.css" />
+</head>
+<body class="split">
+
+  <!-- CỘT TRÁI -->
+  <section class="left">
+    <header class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+        </svg>
+      </div>
+      <span>Học Cùng Tôi</span>
+    </header>
+
+    <div class="intro">
+      <h1>Học từ vựng tiếng Anh,<br />nhớ lâu hơn mỗi ngày.</h1>
+
+      <div class="card-wrap" id="flashcardBox" title="Bấm vào thẻ để đổi từ vựng">
+        <div class="card-back"></div>
+        <div class="card">
+          <div class="card-top">
+            <span class="tag">TỪ VỰNG HÔM NAY</span>
+            <button type="button" id="speakBtn" class="icon-btn" aria-label="Nghe phát âm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+              </svg>
+            </button>
+          </div>
+          <h2 id="cardWord">resilient</h2>
+          <p id="cardPhonetic" class="ipa">/rɪˈzɪliənt/ · adj</p>
+          <p id="cardMeaning" class="mean">kiên cường, mau phục hồi</p>
+          <p id="cardExample" class="ex">She stayed resilient after the setback.</p>
+          <div class="dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="tips">
+      <li>Flashcard ôn tập theo lịch ghi nhớ</li>
+      <li>Nghe phát âm chuẩn cho từng từ</li>
+      <li>Theo dõi tiến độ học mỗi ngày</li>
+    </ul>
+  </section>
+
+  <!-- CỘT PHẢI -->
+  <main class="right">
+    <div class="box">
+      <h2 id="formTitle">Chào mừng trở lại</h2>
+      <p id="formSubtitle" class="sub">Đăng nhập để tiếp tục học từ vựng của bạn.</p>
+
+      <div class="social">
+        <button type="button" id="googleBtn" class="btn-social">
+          <svg viewBox="0 0 24 24">
+            <path fill="#EA4335" d="M12 5c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 1.77 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.91 6.16-4.91z"/>
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.86-3c-.98.66-2.23 1.06-3.42 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          </svg>
+          <span>Google</span>
+        </button>
+
+        <button type="button" id="facebookBtn" class="btn-social">
+          <svg fill="#1877F2" viewBox="0 0 24 24">
+            <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+          </svg>
+          <span>Facebook</span>
+        </button>
+      </div>
+
+      <div class="divider"><span>Hoặc dùng email</span></div>
+
+      <form id="authForm" class="form" novalidate>
+        <div id="nameField" class="field hide">
+          <label for="fullName">Họ và tên</label>
+          <input type="text" id="fullName" class="inp" placeholder="Hoàng Nam" />
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" class="inp" required placeholder="ban@email.com" />
+        </div>
+
+        <div class="field">
+          <label for="password">Mật khẩu</label>
+          <div class="pw-wrap">
+            <input type="password" id="password" class="inp" required minlength="6" placeholder="Ít nhất 6 ký tự" />
+            <button type="button" id="togglePassword" class="eye-btn" aria-label="Hiện/ẩn mật khẩu">
+              <svg id="eyeOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <svg id="eyeClosed" class="hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="loginOptions" class="row-opt">
+          <label class="chk">
+            <input type="checkbox" id="rememberMe" />
+            <span>Ghi nhớ đăng nhập</span>
+          </label>
+          <button type="button" id="forgotBtn" class="link">Quên mật khẩu?</button>
+        </div>
+
+        <p id="formMessage" class="msg hide"></p>
+
+        <button type="submit" id="submitBtn" class="btn-submit">Đăng nhập</button>
+      </form>
+
+      <p class="switch">
+        <span id="switchPrompt">Chưa có tài khoản?</span>
+        <button type="button" id="switchModeBtn" class="link bold">Đăng ký ngay</button>
+      </p>
+    </div>
+  </main>
+
+  <!-- MODAL QUÊN MẬT KHẨU -->
+  <div id="forgotModal" class="modal hide">
+    <div class="modal-box">
+      <h3>Khôi phục mật khẩu</h3>
+      <p>Nhập email đã đăng ký, chúng tôi sẽ gửi liên kết đặt lại mật khẩu cho bạn.</p>
+      <input type="email" id="resetEmail" class="inp" placeholder="ban@email.com" />
+      <div class="modal-act">
+        <button type="button" id="closeModalBtn" class="btn-ghost">Hủy</button>
+        <button type="button" id="sendResetBtn" class="btn-pri">Gửi liên kết</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="dangky.js"></script>
+</body>
+</html>
