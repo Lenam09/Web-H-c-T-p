@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học từ vựng - Học Cùng Tôi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../Css/Hoctuvung.css" />
+</head>
+<body>
+
+  <!-- 1. THANH MENU TRÊN CÙNG -->
+  <header class="header">
+    <div class="container header-box">
+      <a href="index.html" class="logo">
+        <img src="../img/Ảnhlogo.jpg" alt="Logo" class="logo-img" />
+        <span>Học Cùng Tôi</span>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html">Trang chủ</a>
+        <a href="Chude.html">Chủ đề</a>
+        <a href="Hoctuvung.html" class="active">Học từ vựng</a>
+        <a href="Luyentap.html">Luyện tập</a>
+        <a href="index.html#progress">Tài Khoản</a>
+      </nav>
+
+      <div class="user-box">
+        <span class="streak-tag">🔥 <span id="streakText">1 ngày</span></span>
+        <button type="button" class="avatar" id="userAvatar" onclick="toggleDropdown()">HV</button>
+
+        <!-- Menu thả xuống -->
+        <div class="dropdown hide" id="userDropdown">
+          <div class="dropdown-info">
+            <strong id="dropdownName">Học viên</strong>
+            <small id="dropdownEmail">email@example.com</small>
+          </div>
+          <button type="button" onclick="window.location.href='index.html#progress'">Xem tiến độ</button>
+          <button type="button" class="btn-danger" onclick="logout()">Đăng xuất</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. NỘI DUNG CHÍNH -->
+  <main class="main">
+    <div class="container">
+      <!-- Đường dẫn nhỏ -->
+      <nav class="breadcrumb">
+        <a href="index.html">Trang chủ</a>
+        <span>/</span>
+        <span class="current" id="breadcrumbTopic">Giao tiếp</span>
+      </nav>
+
+      <!-- Tiêu đề & Nút chuyển sang Luyện tập -->
+      <div class="top-row">
+        <div>
+          <h1 id="pageTitle">Học Từ Vựng: Giao Tiếp</h1>
+          <p class="progress-text">
+            Tiến độ hôm nay: <strong id="currentText">Từ 1 / 5</strong>
+          </p>
+          <div class="bar">
+            <div class="bar-fill" id="progressBar" style="width: 20%;"></div>
+          </div>
+        </div>
+
+        <a href="Luyentap.html" class="btn-outline">Làm bài luyện tập</a>
+      </div>
+
+      <!-- Khung 2 cột: Flashcard (trái) & Danh sách từ (phải) -->
+      <div class="study-grid">
+
+        <!-- Cột trái: Thẻ Flashcard -->
+        <div>
+          <div class="flashcard" id="flashcard" onclick="flipCard()">
+            <div class="card-top">
+              <span class="type-tag" id="wordType">Động từ</span>
+              <span class="flip-hint" id="flipHint">Bấm vào thẻ để xem nghĩa</span>
+            </div>
+
+            <!-- Mặt trước: Tiếng Anh -->
+            <div id="frontSide" class="card-center">
+              <h2 id="wordText">clarify</h2>
+              <p class="phonetic" id="wordPhonetic">/ˈklær.ə.faɪ/</p>
+              <p class="tip-text">Bấm vào thẻ để xem nghĩa tiếng Việt và ví dụ</p>
+            </div>
+
+            <!-- Mặt sau: Nghĩa & Ví dụ -->
+            <div id="backSide" class="card-center hide">
+              <span class="meaning-tag" id="wordMeaning">làm rõ</span>
+              <p class="en-example" id="exampleEn">Could you clarify what you mean?</p>
+              <p class="vi-example" id="exampleVi">Bạn có thể làm rõ ý của mình không?</p>
+            </div>
+          </div>
+
+          <!-- Các nút điều khiển bên dưới thẻ -->
+          <div class="card-actions">
+            <button type="button" class="btn-nav" onclick="prevWord()">← Từ trước</button>
+            <button type="button" class="btn-learned" id="btnLearned" onclick="markLearned()">Đã nhớ từ này</button>
+            <button type="button" class="btn-next" onclick="nextWord()">Từ tiếp theo →</button>
+          </div>
+        </div>
+
+        <!-- Cột phải: Danh sách từ hôm nay -->
+        <aside class="side-box">
+          <div class="list-card">
+            <h3>Danh sách từ hôm nay</h3>
+            <div class="number-grid" id="numberGrid"></div>
+
+            <div class="stat-row">
+              <span>Đã học</span>
+              <strong id="learnedCount">0</strong>
+            </div>
+            <div class="stat-row">
+              <span>Còn lại</span>
+              <strong id="leftCount">0</strong>
+            </div>
+            <div class="stat-row">
+              <span>Mục tiêu hôm nay</span>
+              <strong id="totalCount">10 từ</strong>
+            </div>
+
+            <div class="tip-box">
+              <h4>Mẹo học nhanh</h4>
+              <p>Đọc to từ vựng thành tiếng, đoán nghĩa trước khi lật thẻ và bấm "Đã nhớ từ này" để lưu tiến độ.</p>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- 3. CHÂN TRANG (FOOTER) -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <div class="logo white">
+          <img src="../img/Ảnhlogo.jpg" alt="Logo" class="logo-img" />
+          <span>Học Cùng Tôi</span>
+        </div>
+        <p>Học từ vựng tiếng Anh mỗi ngày cùng Flashcard.</p>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Liên hệ</h4>
+        <ul>
+          <li>Email: hotro@hoccungtoi.vn</li>
+          <li>Điện thoại: 0912 345 678</li>
+          <li>Địa chỉ: TP. Vinh, Nghệ An</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../Js/Hoctuvung.js"></script>
+</body>
+</html>

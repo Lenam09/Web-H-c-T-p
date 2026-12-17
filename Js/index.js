@@ -166,7 +166,7 @@ function nextWord() {
 
 function chooseTopic(topicName) {
   // Chuyển sang trang luyện tập khi bấm chọn chủ đề
-  window.location.href = "Luyentap.html";
+  window.location.href = "Chude.html";
 }
 
 function scrollToCard() {

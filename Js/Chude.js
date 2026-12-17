@@ -11,6 +11,8 @@ function loadUserInfo() {
       shortName = (words[0][0] + words[words.length - 1][0]).toUpperCase();
     }
     document.getElementById("userAvatar").textContent = shortName;
+    document.getElementById("dropdownName").textContent = fullName;
+    document.getElementById("dropdownEmail").textContent = user.email || "";
 
     // Lấy dữ liệu tiến độ dùng chung với index.js
     const storageKey = "hoccungtoi_progress_" + user.email;
@@ -98,13 +100,30 @@ searchInput.addEventListener("input", updateTopicsList);
 
 // 3. CHUYỂN TRANG KHI BẤM "BẮT ĐẦU HỌC"
 function startTopic(topicKey, topicTitle) {
+  // Lưu chủ đề vừa chọn vào bộ nhớ
   localStorage.setItem("selected_topic", topicKey);
 
-  if (topicKey === "giaotiep" || topicKey === "cntt" || topicKey === "dulich") {
-    window.location.href = "index.html#flashcardBox";
-  } else {
-    alert("Bộ từ vựng chủ đề '" + topicTitle + "' đang được cập nhật. Bạn hãy thử học 3 chủ đề đầu tiên nhé!");
+  // Chuyển thẳng sang trang Học từ vựng
+  window.location.href = "Hoctuvung.html";
+}
+
+// 4. MENU THẢ XUỐNG (DROPDOWN) & ĐĂNG XUẤT
+function toggleDropdown() {
+  document.getElementById("userDropdown").classList.toggle("hide");
+}
+
+// Bấm ra ngoài thì tự đóng menu
+document.addEventListener("click", function (e) {
+  const userBox = document.querySelector(".user-box");
+  const dropdown = document.getElementById("userDropdown");
+  if (userBox && dropdown && !userBox.contains(e.target)) {
+    dropdown.classList.add("hide");
   }
+});
+
+function logout() {
+  localStorage.removeItem("hoccungtoi_user");
+  window.location.href = "Dangky.html";
 }
 
 // Chạy khi vừa mở trang

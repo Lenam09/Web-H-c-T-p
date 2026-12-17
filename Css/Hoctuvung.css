@@ -1,0 +1,495 @@
+/* CÀI ĐẶT CHUNG */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+.hide {
+  display: none !important;
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 1. HEADER & MENU */
+.header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-box {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 16px;
+  color: #0f172a;
+}
+
+.logo.white {
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.logo-img {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.menu a {
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.menu a:hover,
+.menu a.active {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.user-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.streak-tag {
+  background-color: #fff7ed;
+  color: #ea580c;
+  border: 1px solid #fed7aa;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background-color: #0f172a;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Menu thả xuống (Dropdown) */
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: 46px;
+  width: 210px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px #0000001a;
+  padding: 8px 0;
+  z-index: 200;
+}
+
+.dropdown-info {
+  padding: 8px 16px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.dropdown-info strong {
+  display: block;
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.dropdown-info small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.dropdown button {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: none;
+  padding: 9px 16px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #1e293b;
+}
+
+.dropdown button:hover {
+  background-color: #f8fafc;
+}
+
+.dropdown button.btn-danger {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* 2. NỘI DUNG CHÍNH */
+.main {
+  padding: 28px 0 80px;
+  min-height: calc(100vh - 240px);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+.breadcrumb .current {
+  color: #2563eb;
+  font-weight: 500;
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.top-row h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.progress-text {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.bar {
+  width: 300px;
+  max-width: 100%;
+  height: 7px;
+  background-color: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background-color: #2563eb;
+  border-radius: 999px;
+  transition: width 0.3s;
+}
+
+.btn-outline {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.btn-outline:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+/* Lưới 2 cột: Flashcard & Danh sách */
+.study-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Thẻ Flashcard */
+.flashcard {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 28px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  box-shadow: 0 8px 20px #0f172a0a;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.type-tag {
+  background-color: #eff6ff;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.flip-hint {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.card-center {
+  text-align: center;
+  padding: 36px 10px;
+}
+
+.card-center h2 {
+  font-size: 42px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.phonetic {
+  font-size: 15px;
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.tip-text {
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.meaning-tag {
+  display: inline-block;
+  background-color: #eff6ff;
+  color: #2563eb;
+  font-size: 24px;
+  font-weight: 700;
+  padding: 8px 20px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+.en-example {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.vi-example {
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* Nút dưới Flashcard */
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.card-actions button {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-nav {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+.btn-learned {
+  background-color: #059669;
+  border: none;
+  color: #ffffff;
+}
+
+.btn-next {
+  background-color: #2563eb;
+  border: none;
+  color: #ffffff;
+}
+
+/* Cột phải: Danh sách từ */
+.list-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.list-card h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.number-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.num-btn {
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  font-weight: 600;
+  font-size: 13px;
+  color: #334155;
+  cursor: pointer;
+}
+
+.num-btn.active {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.num-btn.done {
+  background-color: #d1fae5;
+  border-color: #10b981;
+  color: #065f46;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 6px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.stat-row span {
+  color: #64748b;
+}
+
+.tip-box {
+  background-color: #0b1930;
+  color: #ffffff;
+  padding: 16px;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+
+.tip-box h4 {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.tip-box p {
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+/* 3. FOOTER */
+.footer {
+  background-color: #0b1930;
+  color: #cbd5e1;
+  padding: 48px 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+}
+
+.footer-about p {
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.footer-contact h4 {
+  color: #ffffff;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.footer-contact ul li {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 8px;
+}
+
+.footer-contact ul a:hover {
+  color: #ffffff;
+}
+
+/* =========================================
+   4. RESPONSIVE
+   ========================================= */
+@media (max-width: 900px) {
+  .study-grid {
+    grid-template-columns: 1fr;
+  }
+  .top-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .menu {
+    display: none;
+  }
+  .card-actions {
+    flex-direction: column;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}

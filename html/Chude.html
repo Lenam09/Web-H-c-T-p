@@ -29,7 +29,17 @@
 
       <div class="user-box">
         <span class="streak-tag">🔥 <span id="streakText">1 ngày</span></span>
-        <div class="avatar" id="userAvatar">HV</div>
+        <button type="button" class="avatar" id="userAvatar" onclick="toggleDropdown()">HV</button>
+
+        <!-- Menu thả xuống -->
+        <div class="dropdown hide" id="userDropdown">
+          <div class="dropdown-info">
+            <strong id="dropdownName">Học viên</strong>
+            <small id="dropdownEmail">email@example.com</small>
+          </div>
+          <button type="button" onclick="window.location.href='index.html#progress'">Xem tiến độ</button>
+          <button type="button" class="btn-danger" onclick="logout()">Đăng xuất</button>
+        </div>
       </div>
     </div>
   </header>
@@ -92,7 +102,7 @@
         <div class="card" data-level="Nâng cao" data-name="công nghệ thông tin it">
           <div class="card-banner bg-indigo">
             <span class="badge">Nâng cao</span>
-            <img src="../img/AnhrCntt.jpg" alt="CNTT" class="card-img" />
+            <img src="../img/AnhCntt.jpg" alt="CNTT" class="card-img" />
           </div>
           <div class="card-body">
             <h3>Công nghệ thông tin</h3>
@@ -173,7 +183,6 @@
           <li>Email: hotro@hoccungtoi.vn</li>
           <li>Điện thoại: 0912 345 678</li>
           <li>Địa chỉ: TP. Vinh, Nghệ An</li>
-          <li>GitHub: <a href="https://github.com/Lenam09" target="_blank">github.com/Lenam09</a></li>
         </ul>
       </div>
     </div>
