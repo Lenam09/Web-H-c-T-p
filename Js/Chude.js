@@ -1,0 +1,111 @@
+// 1. HIỂN THỊ THÔNG TIN NGƯỜI DÙNG & TIẾN ĐỘ TỪ LOCALSTORAGE
+function loadUserInfo() {
+  const user = JSON.parse(localStorage.getItem("hoccungtoi_user"));
+
+  if (user) {
+    const fullName = user.name || "Học viên";
+    const words = fullName.trim().split(" ");
+    let shortName = fullName.slice(0, 2).toUpperCase();
+
+    if (words.length >= 2) {
+      shortName = (words[0][0] + words[words.length - 1][0]).toUpperCase();
+    }
+    document.getElementById("userAvatar").textContent = shortName;
+
+    // Lấy dữ liệu tiến độ dùng chung với index.js
+    const storageKey = "hoccungtoi_progress_" + user.email;
+    const progress = JSON.parse(localStorage.getItem(storageKey)) || {};
+
+    if (progress.streak) {
+      document.getElementById("streakText").textContent = progress.streak + " ngày";
+    }
+
+    // Cập nhật thanh tiến độ cho cả 5 chủ đề
+    const totals = {
+      giaotiep: 120,
+      cntt: 150,
+      dulich: 110,
+      doan: 90,
+      congviec: 130
+    };
+    const englishNames = {
+      giaotiep: "Communication",
+      cntt: "IT",
+      dulich: "Travel",
+      doan: "Food",
+      congviec: "Work"
+    };
+
+    for (let key in totals) {
+      const learned = (progress.topics && progress.topics[key]) ? progress.topics[key] : 0;
+      const percent = Math.min(100, Math.round((learned / totals[key]) * 100));
+
+      const metaEl = document.getElementById("meta-" + key);
+      const barEl = document.getElementById("bar-" + key);
+
+      if (metaEl) {
+        metaEl.textContent = "Đã học " + learned + " / " + totals[key] + " từ " + englishNames[key];
+      }
+      if (barEl) {
+        barEl.style.width = percent + "%";
+      }
+    }
+  }
+}
+
+// 2. TÌM KIẾM & LỌC CHỦ ĐỀ
+const searchInput = document.getElementById("searchInput");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const cards = document.querySelectorAll("#topicsGrid .card");
+const countText = document.getElementById("countText");
+
+let currentLevel = "all";
+
+function updateTopicsList() {
+  const keyword = searchInput.value.trim().toLowerCase();
+  let visibleCount = 0;
+
+  for (let i = 0; i < cards.length; i++) {
+    const card = cards[i];
+    const level = card.getAttribute("data-level");
+    const name = card.getAttribute("data-name");
+
+    const matchLevel = (currentLevel === "all") || (level === currentLevel);
+    const matchSearch = name.includes(keyword);
+
+    if (matchLevel && matchSearch) {
+      card.style.display = "block";
+      visibleCount++;
+    } else {
+      card.style.display = "none";
+    }
+  }
+
+  countText.textContent = "Hiển thị " + visibleCount + " chủ đề";
+}
+
+function filterLevel(level, clickedBtn) {
+  for (let i = 0; i < filterButtons.length; i++) {
+    filterButtons[i].classList.remove("active");
+  }
+  clickedBtn.classList.add("active");
+
+  currentLevel = level;
+  updateTopicsList();
+}
+
+searchInput.addEventListener("input", updateTopicsList);
+
+// 3. CHUYỂN TRANG KHI BẤM "BẮT ĐẦU HỌC"
+function startTopic(topicKey, topicTitle) {
+  localStorage.setItem("selected_topic", topicKey);
+
+  if (topicKey === "giaotiep" || topicKey === "cntt" || topicKey === "dulich") {
+    window.location.href = "index.html#flashcardBox";
+  } else {
+    alert("Bộ từ vựng chủ đề '" + topicTitle + "' đang được cập nhật. Bạn hãy thử học 3 chủ đề đầu tiên nhé!");
+  }
+}
+
+// Chạy khi vừa mở trang
+loadUserInfo();

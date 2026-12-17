@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chủ đề - Học Cùng Tôi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../Css/Chude.css" />
+</head>
+<body>
+
+  <!-- 1. THANH MENU TRÊN CÙNG -->
+  <header class="header">
+    <div class="container header-box">
+      <a href="index.html" class="logo">
+        <img src="../img/Ảnhlogo.jpg" alt="Logo" class="logo-img" />
+        <span>Học Cùng Tôi</span>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html">Trang chủ</a>
+        <a href="Chude.html" class="active">Chủ đề</a>
+        <a href="Hoctuvung.html">Học từ vựng</a>
+        <a href="Luyentap.html">Luyện tập</a>
+        <a href="index.html#progress">Tài Khoản</a>
+      </nav>
+
+      <div class="user-box">
+        <span class="streak-tag">🔥 <span id="streakText">1 ngày</span></span>
+        <div class="avatar" id="userAvatar">HV</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. NỘI DUNG CHÍNH -->
+  <main class="main">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="index.html">Trang chủ</a>
+        <span>/</span>
+        <span class="current">Chủ đề</span>
+      </nav>
+
+      <div class="page-title">
+        <h1>Chủ đề từ vựng</h1>
+      </div>
+
+      <!-- Thanh tìm kiếm & Nút lọc -->
+      <div class="filter-bar">
+        <div class="filter-left">
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Tìm kiếm chủ đề, ví dụ: Du lịch..." />
+          </div>
+
+          <div class="filter-tabs">
+            <button type="button" class="filter-btn active" onclick="filterLevel('all', this)">Tất cả</button>
+            <button type="button" class="filter-btn" onclick="filterLevel('Cơ bản', this)">Cơ bản</button>
+            <button type="button" class="filter-btn" onclick="filterLevel('Trung cấp', this)">Trung cấp</button>
+            <button type="button" class="filter-btn" onclick="filterLevel('Nâng cao', this)">Nâng cao</button>
+          </div>
+        </div>
+
+        <span class="count-text" id="countText">Hiển thị 5 chủ đề</span>
+      </div>
+
+      <p class="subtitle">
+        Chọn chủ đề bạn quan tâm và bắt đầu học với Flashcard song ngữ Anh – Việt.
+      </p>
+
+      <!-- Lưới 5 chủ đề -->
+      <div class="grid" id="topicsGrid">
+
+        <!-- 1. Giao tiếp -->
+        <div class="card" data-level="Cơ bản" data-name="giao tiếp communication">
+          <div class="card-banner bg-purple">
+            <span class="badge">Cơ bản</span>
+            <img src="../img/Ảnhgiaotiep.jpg" alt="Giao tiếp" class="card-img" />
+          </div>
+          <div class="card-body">
+            <h3>Giao tiếp</h3>
+            <p class="card-meta" id="meta-giaotiep">Đã học 0 / 120 từ Communication</p>
+            <div class="bar">
+              <div class="bar-fill" id="bar-giaotiep" style="width: 0%;"></div>
+            </div>
+            <button class="btn-card" onclick="startTopic('giaotiep', 'Giao tiếp')">Bắt đầu học</button>
+          </div>
+        </div>
+
+        <!-- 2. Công nghệ thông tin -->
+        <div class="card" data-level="Nâng cao" data-name="công nghệ thông tin it">
+          <div class="card-banner bg-indigo">
+            <span class="badge">Nâng cao</span>
+            <img src="../img/AnhrCntt.jpg" alt="CNTT" class="card-img" />
+          </div>
+          <div class="card-body">
+            <h3>Công nghệ thông tin</h3>
+            <p class="card-meta" id="meta-cntt">Đã học 0 / 150 từ IT</p>
+            <div class="bar">
+              <div class="bar-fill" id="bar-cntt" style="width: 0%;"></div>
+            </div>
+            <button class="btn-card" onclick="startTopic('cntt', 'Công nghệ thông tin')">Bắt đầu học</button>
+          </div>
+        </div>
+
+        <!-- 3. Du lịch -->
+        <div class="card" data-level="Trung cấp" data-name="du lịch travel">
+          <div class="card-banner bg-sky">
+            <span class="badge">Trung cấp</span>
+            <img src="../img/Dulich.jpg" alt="Du lịch" class="card-img" />
+          </div>
+          <div class="card-body">
+            <h3>Du lịch</h3>
+            <p class="card-meta" id="meta-dulich">Đã học 0 / 110 từ Travel</p>
+            <div class="bar">
+              <div class="bar-fill" id="bar-dulich" style="width: 0%;"></div>
+            </div>
+            <button class="btn-card" onclick="startTopic('dulich', 'Du lịch')">Bắt đầu học</button>
+          </div>
+        </div>
+
+        <!-- 4. Đồ ăn -->
+        <div class="card" data-level="Cơ bản" data-name="đồ ăn food">
+          <div class="card-banner bg-lavender">
+            <span class="badge">Cơ bản</span>
+            <img src="../img/ảnhau.jpg" alt="Đồ ăn" class="card-img" />
+          </div>
+          <div class="card-body">
+            <h3>Đồ ăn</h3>
+            <p class="card-meta" id="meta-doan">Đã học 0 / 90 từ Food</p>
+            <div class="bar">
+              <div class="bar-fill" id="bar-doan" style="width: 0%;"></div>
+            </div>
+            <button class="btn-card" onclick="startTopic('doan', 'Đồ ăn')">Bắt đầu học</button>
+          </div>
+        </div>
+
+        <!-- 5. Công việc -->
+        <div class="card" data-level="Trung cấp" data-name="công việc work">
+          <div class="card-banner bg-cyan">
+            <span class="badge">Trung cấp</span>
+            <img src="../img/Ảnhcv.jpg" alt="Công việc" class="card-img" />
+          </div>
+          <div class="card-body">
+            <h3>Công việc</h3>
+            <p class="card-meta" id="meta-congviec">Đã học 0 / 130 từ Work</p>
+            <div class="bar">
+              <div class="bar-fill" id="bar-congviec" style="width: 0%;"></div>
+            </div>
+            <button class="btn-card" onclick="startTopic('congviec', 'Công việc')">Bắt đầu học</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- 3. CHÂN TRANG (FOOTER) -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <div class="logo white">
+          <img src="../img/Ảnhlogo.jpg" alt="Logo" class="logo-img" />
+          <span>Học Cùng Tôi</span>
+        </div>
+        <p>Học từ vựng tiếng Anh mỗi ngày cùng Flashcard.</p>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Liên hệ</h4>
+        <ul>
+          <li>Email: hotro@hoccungtoi.vn</li>
+          <li>Điện thoại: 0912 345 678</li>
+          <li>Địa chỉ: TP. Vinh, Nghệ An</li>
+          <li>GitHub: <a href="https://github.com/Lenam09" target="_blank">github.com/Lenam09</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../Js/Chude.js"></script>
+</body>
+</html>
