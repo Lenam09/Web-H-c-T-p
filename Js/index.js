@@ -8,7 +8,6 @@ if (!user) {
   document.getElementById("userName").textContent = fullName;
   document.getElementById("userEmail").textContent = user.email || "";
 
-  // Lấy 2 chữ cái đầu làm ảnh đại diện chữ
   const words = fullName.trim().split(" ");
   let shortName = fullName.slice(0, 2).toUpperCase();
   if (words.length >= 2) {
@@ -37,7 +36,9 @@ function getDefaultData() {
     topics: {
       giaotiep: 0,
       cntt: 0,
-      dulich: 0
+      dulich: 0,
+      doan: 0,
+      congviec: 0
     }
   };
 }
@@ -88,40 +89,48 @@ function showWord() {
   document.getElementById("wordMeaning").textContent = item.meaning;
   document.getElementById("exampleEn").textContent = item.en;
   document.getElementById("exampleVi").textContent = item.vi;
-
-  // Cập nhật chữ trên nút
-  const isLearned = data.learnedList.includes(item.id);
-  const isMemorized = data.memorizedList.includes(item.id);
 }
 
-// 5. CẬP NHẬT BẢNG TIẾN ĐỘ
+// 5. CẬP NHẬT BẢNG TIẾN ĐỘ (DÙNG ID TRỰC TIẾP)
 function updateProgress(highlightBoxId) {
   document.getElementById("totalLearned").textContent = data.learnedList.length;
   document.getElementById("totalMemorized").textContent = data.memorizedList.length;
   document.getElementById("totalStreak").textContent = data.streak + " ngày";
   document.getElementById("navStreak").textContent = data.streak + " ngày";
-  document.getElementById("bannerStreak").textContent = data.streak + " ngày học liên tiếp";
+
 
   // Mục tiêu hôm nay (10 từ)
-  const percent = Math.min(100, Math.round((data.todayCount / 10) * 100));
-  document.getElementById("todayCount").textContent = data.todayCount;
+  const todayCount = data.todayCount || data.learnedList.length || 0;
+  const percent = Math.min(100, Math.round((todayCount / 10) * 100));
+  document.getElementById("todayCount").textContent = todayCount;
   document.getElementById("todayPercent").textContent = percent + "%";
   document.getElementById("todayBar").style.width = percent + "%";
+
+  // Trạng thái mục tiêu hôm nay
+  const statusEl = document.getElementById("todayStatus");
+  if (todayCount === 0) {
+    statusEl.textContent = "Chưa bắt đầu hôm nay";
+    statusEl.style.color = "#64748b";
+  } else if (todayCount < 10) {
+    statusEl.textContent = "Đang học · Còn " + (10 - todayCount) + " từ nữa";
+    statusEl.style.color = "#2563eb";
+  } else {
+    statusEl.textContent = "✓ Đã hoàn thành mục tiêu!";
+    statusEl.style.color = "#059669";
+  }
 
   // Tiến độ từng chủ đề
   const totals = { giaotiep: 120, cntt: 150, dulich: 110 };
   for (let key in totals) {
-    const count = data.topics[key] || 0;
+    const count = (data.topics && data.topics[key]) ? data.topics[key] : 0;
     const topicPercent = Math.min(100, Math.round((count / totals[key]) * 100));
     document.getElementById("text-" + key).textContent = count + " / " + totals[key] + " từ";
     document.getElementById("bar-" + key).style.width = topicPercent + "%";
   }
 
-  // Thời gian cập nhật
   const updateTime = new Date();
   document.getElementById("lastUpdate").textContent = "Cập nhật lúc: " + updateTime.toLocaleTimeString("vi-VN");
 
-  // Hiệu ứng sáng viền ô vừa tăng điểm
   if (highlightBoxId) {
     const box = document.getElementById(highlightBoxId);
     box.classList.add("highlight");
@@ -136,8 +145,9 @@ function markLearned() {
   const item = wordList[currentIndex];
   if (!data.learnedList.includes(item.id)) {
     data.learnedList.push(item.id);
-    data.todayCount += 1;
-    data.topics[item.topic] += 1;
+    data.todayCount = (data.todayCount || 0) + 1;
+    data.topics = data.topics || {};
+    data.topics[item.topic] = (data.topics[item.topic] || 0) + 1;
     saveData();
     updateProgress("boxLearned");
   }
@@ -148,8 +158,9 @@ function markMemorized() {
   const item = wordList[currentIndex];
   if (!data.learnedList.includes(item.id)) {
     data.learnedList.push(item.id);
-    data.todayCount += 1;
-    data.topics[item.topic] += 1;
+    data.todayCount = (data.todayCount || 0) + 1;
+    data.topics = data.topics || {};
+    data.topics[item.topic] = (data.topics[item.topic] || 0) + 1;
   }
   if (!data.memorizedList.includes(item.id)) {
     data.memorizedList.push(item.id);
@@ -160,12 +171,10 @@ function markMemorized() {
 }
 
 function nextWord() {
-  // Giữ nguyên từ clarify, không chuyển sang từ khác
   showWord();
 }
 
 function chooseTopic(topicName) {
-  // Chuyển sang trang luyện tập khi bấm chọn chủ đề
   window.location.href = "Chude.html";
 }
 
@@ -189,6 +198,12 @@ function logout() {
   window.location.href = "Dangky.html";
 }
 
+// HIỂN THỊ ẢNH ĐẠI DIỆN ĐỒNG BỘ TỪ TRANG TÀI KHOẢN
+const savedAvatar = localStorage.getItem("hoccungtoi_avatar_" + (user ? user.email : "guest"));
+const navAvatar = document.getElementById("userShortName");
+if (savedAvatar && navAvatar) {
+  navAvatar.innerHTML = '<img src="' + savedAvatar + '" alt="Avatar" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" />';
+}
 // Chạy lần đầu khi mở trang
 updateProgress();
 showWord();

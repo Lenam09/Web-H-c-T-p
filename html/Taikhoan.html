@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tài khoản cá nhân - Học Cùng Tôi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../Css/Taikhoan.css" />
+</head>
+<body>
+
+  <!-- 1. THANH MENU TRÊN CÙNG -->
+  <header class="header">
+    <div class="container header-box">
+      <a href="index.html" class="logo">
+        <img src="../img/Ảnhlogo.jpg" alt="Logo" class="logo-img" />
+        <span>Học Cùng Tôi</span>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html">Trang chủ</a>
+        <a href="Chude.html">Chủ đề</a>
+        <a href="Hoctuvung.html">Học từ vựng</a>
+        <a href="Luyentap.html">Luyện tập</a>
+        <a href="Taikhoan.html" class="active">Tài khoản</a>
+      </nav>
+
+      <div class="user-box">
+        <span class="streak-tag">🔥 <span id="navStreak">1 ngày</span></span>
+        <button type="button" class="avatar-btn" onclick="toggleMenu()">
+          <span id="navAvatar">HV</span>
+        </button>
+
+        <!-- Menu thả xuống ở avatar -->
+        <div id="userDropdown" class="dropdown hide">
+          <div class="dropdown-info">
+            <strong id="dropName">Học viên</strong>
+            <small id="dropEmail">hocvien@gmail.com</small>
+          </div>
+          <button type="button" onclick="window.location.href='Chude.html'">Vào luyện tập</button>
+          <button type="button" class="btn-danger" onclick="logout()">Đăng xuất</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. NỘI DUNG CHÍNH -->
+  <main class="container main-content">
+    <p class="breadcrumb">
+      <a href="index.html">Trang chủ</a> / <span>Tài khoản</span>
+    </p>
+    <h1 class="page-title">Tài Khoản Cá Nhân</h1>
+
+    <div class="account-grid">
+      <!-- CỘT TRÁI -->
+      <div class="left-col">
+        <!-- Thẻ thông tin tóm tắt & tiến độ -->
+        <div class="box profile-box">
+            <div class="big-avatar" id="bigAvatar">HV</div>
+            <h2 id="profileName">Học viên</h2>
+            <p class="email-text" id="profileEmail">hocvien@gmail.com</p>
+            <span class="role-badge" id="profileRole">Sinh viên năm 2 - Công nghệ thông tin</span>
+            <button type="button" class="btn-light full" onclick="document.getElementById('avatarInput').click()">Đổi ảnh đại diện
+            </button>
+            <input type="file" id="avatarInput" accept="image/*" class="hide" onchange="changeAvatar(event)" />
+
+          <!-- 3 số liệu tiến độ đồng bộ từ localStorage -->
+          <div class="mini-stats">
+            <div>
+              <strong id="statLearned">0</strong>
+              <span>Từ đã học</span>
+            </div>
+            <div>
+              <strong id="statStreak">1</strong>
+              <span>Ngày liên tiếp</span>
+            </div>
+            <div>
+              <strong id="statMemorized">0</strong>
+              <span>Đã thuộc lòng</span>
+            </div>
+          </div>
+
+          <a href="index.html#progress" class="btn-light full">Xem thống kê học tập</a>
+        </div>
+
+        <!-- Thẻ cài đặt tài khoản -->
+        <div class="box settings-box">
+          <h3>Cài đặt tài khoản</h3>
+
+          <div class="setting-row">
+            <div>
+              <strong>Nhắc học hàng ngày</strong>
+              <small>Gửi thông báo lúc 20:00 mỗi tối</small>
+            </div>
+            <input type="checkbox" class="toggle" id="setRemind" checked onchange="saveSettings()" />
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Tự phát âm</strong>
+              <small>Tự động đọc khi mở thẻ mới</small>
+            </div>
+            <input type="checkbox" class="toggle" id="setSound" checked onchange="saveSettings()" />
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Email thống kê tuần</strong>
+              <small>Gửi báo cáo tiến độ Chủ nhật</small>
+            </div>
+            <input type="checkbox" class="toggle" id="setEmail" onchange="saveSettings()" />
+          </div>
+
+          <button type="button" class="btn-light full mt-12" onclick="alert('Vui lòng liên hệ hotro@hoccungtoi.vn để đổi mật khẩu!')">
+            Đổi mật khẩu
+          </button>
+          <button type="button" class="btn-danger-outline full mt-8" onclick="logout()">
+            Đăng xuất
+          </button>
+        </div>
+      </div>
+
+      <!-- CỘT PHẢI -->
+      <div class="right-col">
+        <!-- Form thông tin cá nhân -->
+        <div class="box info-box">
+          <div class="box-header">
+            <div>
+              <h3>Thông tin cá nhân</h3>
+              <p class="sub-text">Quản lý thông tin tài khoản của bạn</p>
+            </div>
+            <button type="button" id="btnEdit" class="btn-blue" onclick="toggleEdit()">Chỉnh sửa thông tin</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Họ và tên</label>
+              <input type="text" id="inputName" disabled />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="inputEmail" disabled />
+            </div>
+            <div class="form-group">
+              <label>Số điện thoại</label>
+              <input type="text" id="inputPhone" value="0912 345 678" disabled />
+            </div>
+            <div class="form-group">
+              <label>Ngày sinh</label>
+              <input type="text" id="inputBirthday" value="15/03/2007" disabled />
+            </div>
+            <div class="form-group">
+              <label>Ngành học / Vai trò</label>
+              <input type="text" id="inputRole" value="Công nghệ thông tin - Năm 2" disabled />
+            </div>
+            <div class="form-group">
+              <label>Mục tiêu học mỗi ngày</label>
+              <input type="text" id="inputGoal" value="10 từ mỗi ngày" disabled />
+            </div>
+          </div>
+
+          <!-- Tiến độ hôm nay đồng bộ -->
+          <div class="today-progress-box">
+            <div class="today-row">
+              <span>Tiến độ hôm nay: <strong id="todayText">0 / 10 từ</strong></span>
+              <span id="todayPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div id="todayBar" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Từ vựng đã học gần đây -->
+        <div class="box words-box">
+          <div class="box-header">
+            <div>
+              <h3>Từ vựng đã học</h3>
+              <p class="sub-text" id="learnedSummary">0 từ đã được đánh dấu nhớ</p>
+            </div>
+            <a href="Hoctuvung.html" class="btn-light">Ôn tập ngay</a>
+          </div>
+
+          <div id="learnedGrid" class="words-grid">
+            <!-- JS sẽ tự đổ danh sách từ đã học vào đây -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 3. CHÂN TRANG (FOOTER) -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <div class="logo white">
+          <img src="../img/Ảnhlogo.jpg" alt="Logo" class="logo-img" />
+          <span>Học Cùng Tôi</span>
+        </div>
+        <p>Học từ vựng tiếng Anh mỗi ngày cùng Flashcard, phiên âm IPA và bài luyện tập ngắn.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Khám phá</h4>
+        <ul>
+          <li><a href="Chude.html">Chủ đề từ vựng</a></li>
+          <li><a href="Hoctuvung.html">Học từ vựng</a></li>
+          <li><a href="Luyentap.html">Luyện tập</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Tài khoản</h4>
+        <ul>
+          <li><a href="Taikhoan.html">Hồ sơ cá nhân</a></li>
+          <li><a href="index.html#progress">Thống kê học tập</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../Js/Taikhoan.js"></script>
+</body>
+</html>
