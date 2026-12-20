@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thống kê học tập - Học Cùng Tôi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../Css/Thongke.css" />
+</head>
+<body>
+
+  <!-- 1. HEADER & MENU (ĐỒNG BỘ VỚI CÁC TRANG TRÊN) -->
+  <header class="header">
+    <div class="container header-box">
+      <a href="index.html" class="logo">
+        <img src="../img/Ảnhlogo.jpg" alt="Logo" class="logo-img" />
+        <span>Học Cùng Tôi</span>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html">Trang chủ</a>
+        <a href="Chude.html">Chủ đề</a>
+        <a href="Hoctuvung.html">Học từ vựng</a>
+        <a href="Luyentap.html">Luyện tập</a>
+        <a href="Taikhoan.html" class="active">Tài Khoản</a>
+      </nav>
+
+      <div class="user-box">
+        <span class="streak-tag">🔥 <span id="navStreak">1 ngày</span></span>
+        <button type="button" class="avatar-btn" id="navAvatar" onclick="toggleDropdown()">HV</button>
+
+        <div id="userDropdown" class="dropdown hide">
+          <div class="dropdown-info">
+            <strong id="dropName">Học viên</strong>
+            <small id="dropEmail">hocvien@gmail.com</small>
+          </div>
+          <button type="button" onclick="window.location.href='Taikhoan.html'">Tài khoản cá nhân</button>
+          <button type="button" onclick="window.location.href='Thongke.html'">Thống kê học tập</button>
+          <button type="button" onclick="window.location.href='Chude.html'">Chọn chủ đề khác</button>
+          <button type="button" class="btn-danger" onclick="logout()">Đăng xuất</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. NỘI DUNG CHÍNH -->
+  <main class="container main">
+    <p class="breadcrumb">
+      <a href="Taikhoan.html">Tài khoản</a> / <span>Thống kê học tập</span>
+    </p>
+
+    <div class="top-row">
+      <div>
+        <h1>Thống Kê Học Tập</h1>
+        <p class="sub-title">Theo dõi quá trình học từ vựng và những từ cần ôn lại.</p>
+      </div>
+      <a href="Luyentap.html" class="btn-blue">Làm bài luyện tập</a>
+    </div>
+
+    <!-- 4 Ô THỐNG KÊ TỔNG QUAN -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Tổng số từ đã học</span>
+        <div class="stat-value">
+          <strong id="totalLearned">0</strong>
+          <small class="blue-text" id="todayLearnedText">+0 hôm nay</small>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Số từ đã ghi nhớ</span>
+        <div class="stat-value">
+          <strong id="totalMemorized">0</strong>
+          <small id="memorizedPercent">0% tổng số từ</small>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Bài kiểm tra đã hoàn thành</span>
+        <div class="stat-value">
+          <strong id="totalQuizzes">0</strong>
+          <small>bài</small>
+        </div>
+      </div>
+
+      <div class="stat-card dark">
+        <span class="stat-label">Điểm trung bình</span>
+        <div class="stat-value">
+          <strong id="avgScore">0</strong>
+          <small>/ 10 điểm</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- LƯỚI 2 CỘT: BIỂU ĐỒ TUẦN & LỊCH SỬ HỌC TẬP -->
+    <section class="middle-grid">
+      <!-- Cột trái: Biểu đồ cột đơn giản -->
+      <div class="box chart-box">
+        <div class="box-header">
+          <div>
+            <h3>Tiến độ học tập theo tuần</h3>
+            <p class="sub-text" id="chartSubText">Số từ đã học mỗi ngày · Tổng: 0 từ</p>
+          </div>
+          <div class="week-btns">
+            <button type="button" id="btnThisWeek" class="tab-btn active" onclick="switchWeek('this')">Tuần này</button>
+            <button type="button" id="btnLastWeek" class="tab-btn" onclick="switchWeek('last')">Tuần trước</button>
+          </div>
+        </div>
+
+        <div id="barChart" class="bar-chart">
+          <!-- JS tự vẽ 7 cột từ T2 đến CN -->
+        </div>
+      </div>
+
+      <!-- Cột phải: Lịch sử học tập & kiểm tra -->
+      <div class="box history-box">
+        <h3>Lịch sử học tập</h3>
+        <div id="historyList" class="history-list">
+          <!-- JS tự đổ lịch sử thực tế từ localStorage -->
+        </div>
+      </div>
+    </section>
+
+    <!-- BẢNG TỪ VỰNG CẦN ÔN TẬP -->
+    <section class="box review-box">
+      <div class="box-header">
+        <div>
+          <h3>Từ vựng cần ôn tập</h3>
+          <p class="sub-text">Những từ bạn đã học gần đây hoặc cần ôn lại cho chắc.</p>
+        </div>
+        <a href="Hoctuvung.html" class="btn-blue">Ôn tập tất cả</a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="review-table">
+          <thead>
+            <tr>
+              <th>TỪ VỰNG</th>
+              <th>NGHĨA</th>
+              <th>CHỦ ĐỀ</th>
+              <th>MỨC NHỚ</th>
+              <th>HÀNH ĐỘNG</th>
+            </tr>
+          </thead>
+          <tbody id="reviewTableBody">
+            <!-- JS tự đổ danh sách từ vào đây -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3. FOOTER (ĐỒNG BỘ VỚI TRANG CHỦ) -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <div class="logo white">
+          <img src="../img/Ảnhlogo.jpg" alt="Logo" class="logo-img" />
+          <span>Học Cùng Tôi</span>
+        </div>
+        <p>Học từ vựng tiếng Anh mỗi ngày cùng Flashcard.</p>
+      </div>
+
+      <div class="footer-contact">
+        <h4>LIÊN HỆ</h4>
+        <ul>
+          <li>Email: hotro@hoccungtoi.vn</li>
+          <li>Điện thoại: 0912 345 678</li>
+          <li>Địa chỉ: TP. Vinh, Nghệ An</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../Js/Thongke.js"></script>
+</body>
+</html>
