@@ -126,6 +126,9 @@ function logout() {
   window.location.href = "Dangky.html";
 }
 
+// Chạy khi vừa mở trang
+loadUserInfo();
+
 // ĐẶT Ở CUỐI CÙNG CỦA FILE Js/Chude.js
 const currentUser = JSON.parse(localStorage.getItem("hoccungtoi_user"));
 const savedAvatar = localStorage.getItem("hoccungtoi_avatar_" + (currentUser ? currentUser.email : "guest"));
@@ -134,5 +137,3 @@ const avatarBtn = document.querySelector(".avatar");
 if (savedAvatar && avatarBtn) {
   avatarBtn.innerHTML = '<img src="' + savedAvatar + '" alt="Avatar" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" />';
 }
-// Chạy khi vừa mở trang
-loadUserInfo();

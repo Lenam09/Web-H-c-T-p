@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện tập và kiểm tra - Học Cùng Tôi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../Css/Luyentap.css" />
+</head>
+<body>
+
+  <!-- 1. HEADER & MENU -->
+  <header class="header">
+    <div class="container header-box">
+      <a href="index.html" class="logo">
+        <img src="../img/Ảnhlogo.jpg" alt="Logo" class="logo-img" />
+        <span>Học Cùng Tôi</span>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html">Trang chủ</a>
+        <a href="Chude.html">Chủ đề</a>
+        <a href="Hoctuvung.html">Học từ vựng</a>
+        <a href="Luyentap.html" class="active">Luyện tập</a>
+        <a href="Taikhoan.html">Tài khoản</a>
+      </nav>
+
+      <div class="user-box">
+        <span class="streak-tag">🔥 <span id="navStreak">1 ngày</span></span>
+        <button type="button" class="avatar-btn" id="navAvatar" onclick="toggleDropdown()">HV</button>
+
+        <div id="userDropdown" class="dropdown hide">
+          <div class="dropdown-info">
+            <strong id="dropName">Học viên</strong>
+            <small id="dropEmail">hocvien@gmail.com</small>
+          </div>
+          <button type="button" onclick="window.location.href='Taikhoan.html'">Tài khoản cá nhân</button>
+          <button type="button" onclick="window.location.href='Chude.html'">Chọn chủ đề khác</button>
+          <button type="button" class="btn-danger" onclick="logout()">Đăng xuất</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. NỘI DUNG CHÍNH -->
+  <main class="container main">
+    <p class="breadcrumb">
+      <a href="Luyentap.html">Luyện tập</a> / <span id="topicBreadcrumb">Chủ đề Giao tiếp</span>
+    </p>
+
+    <div class="top-row">
+      <div class="title-group">
+        <h1>Luyện tập và kiểm tra</h1>
+        <select id="topicSelect" class="topic-select" onchange="changeTopic(this.value)">
+          <option value="giaotiep">Chủ đề: Giao tiếp</option>
+          <option value="cntt">Chủ đề: Công nghệ thông tin</option>
+          <option value="dulich">Chủ đề: Du lịch</option>
+          <option value="doan">Chủ đề: Đồ ăn</option>
+          <option value="congviec">Chủ đề: Công việc</option>
+        </select>
+      </div>
+
+      <div id="topStats" class="top-stats">
+        <span class="timer-pill">⏱ Thời gian <strong id="timerText">05:00</strong></span>
+        <span class="count-pill">Câu <strong id="currentQuestionText">1 / 10</strong></span>
+      </div>
+    </div>
+
+    <!-- MÀN HÌNH 1: ĐANG LÀM BÀI -->
+    <section id="quizScreen" class="quiz-grid">
+      <div class="box question-box">
+        <div class="question-top">
+          <span id="questionType" class="type-tag">Trắc nghiệm (Anh → Việt)</span>
+          <span class="answered-text">Đã trả lời <strong id="answeredCount">0</strong> / 10</span>
+        </div>
+
+        <h2 id="questionTitle" class="question-title">Đang tải câu hỏi...</h2>
+
+        <div id="answerArea" class="answer-area"></div>
+
+        <div class="question-actions">
+          <a href="Hoctuvung.html" class="btn-light">Quay lại học từ</a>
+          <div class="right-actions">
+            <button type="button" id="btnCheck" class="btn-blue" onclick="checkOrNext()">Câu tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="box sidebar-box">
+        <h3>Danh sách 10 câu hỏi</h3>
+        <div id="questionList" class="question-grid-nums"></div>
+        <button type="button" class="btn-dark full" onclick="finishQuiz()">Nộp bài & Xem kết quả</button>
+      </aside>
+    </section>
+
+    <!-- MÀN HÌNH 2: KẾT QUẢ BÀI LUYỆN TẬP -->
+    <section id="resultScreen" class="result-grid hide">
+      <div class="score-card">
+        <span class="score-label">Kết quả bài luyện tập</span>
+        <div class="score-circle">
+          <strong id="finalScore">0/10</strong>
+          <small id="finalPercent">0% chính xác</small>
+        </div>
+        <h2 id="resultHeading">Cố gắng thêm nhé!</h2>
+        <p id="resultMessage" class="score-desc">
+          Hãy quay lại flashcard để ôn các từ chưa nhớ rồi làm lại bài.
+        </p>
+        <p class="score-meta">
+          Thời gian: <strong id="resultTime">05:00</strong> &nbsp;
+          Đúng: <strong id="resultCorrect">0</strong> &nbsp;
+          Sai: <strong id="resultWrong">0</strong>
+        </p>
+      </div>
+
+      <div class="box detail-box">
+        <h3>Chi tiết từng câu</h3>
+        <div id="detailList" class="detail-list"></div>
+
+        <div class="result-actions">
+          <button type="button" class="btn-blue" onclick="restartQuiz()">Làm lại bài</button>
+          <a href="Taikhoan.html" class="btn-light">Xem thống kê học tập</a>
+          <a href="Chude.html" class="btn-light">Chọn chủ đề khác</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3. FOOTER (ĐỒNG BỘ VỚI TRANG CHỦ) -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <div class="logo white">
+          <img src="../img/Ảnhlogo.jpg" alt="Logo" class="logo-img" />
+          <span>Học Cùng Tôi</span>
+        </div>
+        <p>Học từ vựng tiếng Anh mỗi ngày cùng Flashcard.</p>
+      </div>
+
+      <div class="footer-contact">
+        <h4>LIÊN HỆ</h4>
+        <ul>
+          <li>Email: hotro@hoccungtoi.vn</li>
+          <li>Điện thoại: 0912 345 678</li>
+          <li>Địa chỉ: TP. Vinh, Nghệ An</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../Js/Luyentap.js"></script>
+</body>
+</html>

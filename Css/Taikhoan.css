@@ -16,6 +16,10 @@ a {
   color: inherit;
 }
 
+ul {
+  list-style: none;
+}
+
 .hide {
   display: none !important;
 }
@@ -23,20 +27,20 @@ a {
 .container {
   max-width: 1140px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
 }
 
-/* 1. HEADER & MENU */
+/* 1. HEADER & MENU (GIỐNG TRANG CHỦ) */
 .header {
   background-color: #ffffff;
   border-bottom: 1px solid #e2e8f0;
   position: sticky;
   top: 0;
-  z-index: 40;
+  z-index: 100;
 }
 
 .header-box {
-  height: 64px;
+  height: 68px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -47,7 +51,7 @@ a {
   align-items: center;
   gap: 10px;
   font-weight: 700;
-  font-size: 17px;
+  font-size: 16px;
   color: #0f172a;
 }
 
@@ -57,35 +61,32 @@ a {
 }
 
 .logo-img {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 8px;
   object-fit: cover;
-  background-color: #2563eb;
 }
 
 .menu {
   display: flex;
-  gap: 6px;
-  font-size: 14px;
-  font-weight: 500;
+  align-items: center;
+  gap: 28px;
 }
 
 .menu a {
-  padding: 6px 14px;
-  border-radius: 8px;
-  color: #475569;
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+  padding: 0;
+  background: none;
+  border-radius: 0;
 }
 
-.menu a:hover {
-  background-color: #f1f5f9;
-  color: #0f172a;
-}
-
+.menu a:hover,
 .menu a.active {
-  background-color: #eff6ff;
   color: #2563eb;
   font-weight: 600;
+  background: none;
 }
 
 .user-box {
@@ -96,37 +97,53 @@ a {
 }
 
 .streak-tag {
-  background-color: #eff6ff;
-  border: 1px solid #bfdbfe;
-  color: #1d4ed8;
-  font-size: 12px;
+  background-color: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #ea580c;
+  font-size: 13px;
   font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 99px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .avatar-btn {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
   border-radius: 50%;
   border: none;
   background-color: #0f172a;
   color: #ffffff;
   font-size: 12px;
   font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  overflow: hidden;
+  padding: 0;
+}
+
+.avatar-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .dropdown {
   position: absolute;
   right: 0;
-  top: 48px;
+  top: 46px;
   width: 210px;
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
   box-shadow: 0 10px 25px #0000001a;
   padding: 8px 0;
+  z-index: 200;
 }
 
 .dropdown-info {
@@ -166,7 +183,7 @@ a {
 
 /* 2. NỘI DUNG CHÍNH */
 .main-content {
-  padding: 28px 20px 56px;
+  padding: 28px 24px 56px;
 }
 
 .breadcrumb {
@@ -482,27 +499,32 @@ a {
   grid-column: span 2;
 }
 
-/* 3. FOOTER */
+/* 3. FOOTER (ĐỒNG BỘ VỚI TRANG CHỦ) */
 .footer {
   background-color: #0b132b;
   color: #cbd5e1;
-  padding: 44px 0;
+  padding: 48px 0;
+  margin-top: 32px;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 36px;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+  align-items: start;
 }
 
 .footer-about p {
   font-size: 13px;
+  color: #cbd5e1;
   line-height: 1.6;
   max-width: 340px;
 }
 
 .footer h4 {
   font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: #ffffff;
   margin-bottom: 12px;
 }
@@ -513,10 +535,7 @@ a {
   flex-direction: column;
   gap: 8px;
   font-size: 13px;
-}
-
-.footer a:hover {
-  color: #ffffff;
+  color: #cbd5e1;
 }
 
 /* =========================================
